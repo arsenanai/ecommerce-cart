@@ -1,0 +1,18 @@
+Project/Task/Fix implementation plan:
+[On each step]. Write your diary file under docs folder, write down any knowledge you gain, any lesson you learnd, any important message you wanna share to prevent future mistakes.
+1. You write fast, minimum necessary implementation code that satisfies all task requirements
+2. I QA the implementation, by manually testing in the browser. You work with my corrections and suggestions if any.
+3. We are collecting all translation messages with frontend script, then translating them.
+4. You are writing e2e tests for all implemented features.
+5. I'm running e2e tests and resolving any issues.
+6. You are writing custom script that tests the backend with curl requests. saving requests and responses in report file under generated folder. that folder should be ignored by git.
+7. You are writing swagger annotations for all requests and responses.
+8. You are generating swagger docs under docs folder. 
+9. You are comparing swagger docs with real requests and responses report from step 6.
+10. You covering all implementation code with unit/feature tests.
+11. I'm running tests and resolving any issues.
+12. You are working with type-checker issues
+13. You are working with linting issues
+14. You are formatting the code
+15. You provide/update a CI/CD, and working with any issues
+16. You are documenting the project/task/fix.
