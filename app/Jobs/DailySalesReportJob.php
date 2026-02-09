@@ -6,6 +6,7 @@ namespace App\Jobs;
 
 use App\Models\Order;
 use App\Mail\DailySalesReportMail;
+use App\Enums\OrderStatus;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -20,7 +21,7 @@ class DailySalesReportJob implements ShouldQueue
     public function handle(): void
     {
         $orders = Order::whereDate('created_at', now()->today())
-            ->where('status', \App\Enums\OrderStatus::Completed)
+            ->where('status', OrderStatus::Completed)
             ->with('items.product')
             ->get();
 

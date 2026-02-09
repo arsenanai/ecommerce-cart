@@ -1,3 +1,3 @@
-<h1>Low Stock Alert</h1>
-<p>The product <strong>{{ $product->name }}</strong> is running low on stock.</p>
-<p>Current Quantity: {{ $product->stock_quantity }}</p>
+<h1>{{ __('Low Stock Alert') }}</h1>
+<p>{{ __('The product :name is running low on stock.', ['name' => $product->name]) }}</p>
+<p>{{ __('Current Quantity') }}: {{ $product->stock_quantity }}</p>

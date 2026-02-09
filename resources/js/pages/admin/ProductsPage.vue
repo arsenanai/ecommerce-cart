@@ -44,11 +44,11 @@
                             </td>
                             <td class="px-6 py-4 space-x-2">
                                 <button @click="editProduct(product)" class="text-blue-600 hover:underline"
-                                    :id="`edit-product-${product.id}`">
+                                    :id="`edit-product-${product.id}`" :aria-label="t('Edit product')">
                                     Edit
                                 </button>
                                 <button @click="deleteProduct(product.id)" class="text-red-600 hover:underline"
-                                    :id="`delete-product-${product.id}`">
+                                    :id="`delete-product-${product.id}`" :aria-label="t('Delete product')">
                                     {{ t('Delete') }}
                                 </button>
                             </td>

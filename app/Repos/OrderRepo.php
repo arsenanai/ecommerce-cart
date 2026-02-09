@@ -6,6 +6,7 @@ namespace App\Repos;
 
 use App\Models\Order;
 use App\Models\User;
+use App\Enums\OrderStatus;
 use Illuminate\Database\Eloquent\Collection;
 
 class OrderRepo
@@ -28,7 +29,7 @@ class OrderRepo
     public function getDailySales(\DateTimeInterface $date): Collection
     {
         return Order::whereDate('created_at', $date)
-            ->where('status', \App\Enums\OrderStatus::Completed)
+            ->where('status', OrderStatus::Completed)
             ->with('items.product')
             ->get();
     }

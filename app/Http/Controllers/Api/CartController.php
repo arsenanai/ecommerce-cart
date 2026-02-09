@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Controller;
+use Illuminate\Routing\Controller;
 use App\Http\Resources\CartResource;
 use App\Services\CartService;
 use Illuminate\Http\Request;
@@ -37,6 +37,7 @@ class CartController extends Controller
             );
             return response()->json(['message' => 'Item added to cart']);
         } catch (\Exception $e) {
+            \Illuminate\Support\Facades\Log::error('Cart update error', ['error' => $e->getMessage(), 'user_id' => $request->user()->id]);
             return response()->json(['message' => $e->getMessage()], 422);
         }
     }
@@ -51,6 +52,7 @@ class CartController extends Controller
             $this->cartService->updateQuantity($request->user(), $itemId, (int) $request->quantity);
             return response()->json(['message' => 'Cart updated']);
         } catch (\Exception $e) {
+            \Illuminate\Support\Facades\Log::error('Cart update error', ['error' => $e->getMessage(), 'user_id' => $request->user()->id]);
             return response()->json(['message' => $e->getMessage()], 422);
         }
     }

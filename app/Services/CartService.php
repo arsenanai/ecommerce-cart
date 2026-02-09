@@ -26,11 +26,18 @@ class CartService
     {
         $product = $this->productRepo->findById($productId);
 
-        if (!$product || $product->stock_quantity < $quantity) {
-            throw new \Exception('Product not found or out of stock');
+        if (!$product) {
+            throw new \Exception('Product not found');
         }
 
         $cart = $this->getUserCart($user);
+        $item = $cart->items()->where('product_id', $productId)->first();
+        $currentQuantity = $item ? $item->quantity : 0;
+
+        if ($product->stock_quantity < ($currentQuantity + $quantity)) {
+            throw new \Exception('Insufficient stock');
+        }
+
         $this->cartRepo->addItem($cart, $productId, $quantity);
     }
 

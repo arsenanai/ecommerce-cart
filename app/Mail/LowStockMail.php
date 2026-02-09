@@ -20,7 +20,7 @@ class LowStockMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: "Low Stock Alert: {$this->product->name}",
+            subject: __('Low Stock Alert') . ": {$this->product->name}",
         );
     }
 

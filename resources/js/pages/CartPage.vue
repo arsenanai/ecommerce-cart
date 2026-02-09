@@ -29,7 +29,7 @@
                             <p class="font-semibold w-24 text-right">${{ item.subtotal.toFixed(2) }}</p>
                             <button @click="removeItem(item.id)"
                                 class="p-2 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded"
-                                :id="`remove-${item.id}`">
+                                :id="`remove-${item.id}`" :aria-label="t('Remove item')">
                                 <TrashIcon class="h-5 w-5" />
                             </button>
                         </div>

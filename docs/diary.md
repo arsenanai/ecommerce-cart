@@ -127,10 +127,25 @@
 
 5. **SPA Routing**: web.php already configured with catch-all route to spa.blade.php view.
 
+### Refactoring & Corrections (2026-02-07)
+- ✅ Implemented Missing Quality Filters:
+  - Error Handling & Logging: Added Log::error in Cart and Order controllers.
+  - Code Quality Tools: Added .eslintrc.cjs, .prettierrc, pint.json, phpstan.neon.
+  - Accessibility: Added aria-labels to icon buttons in Navbar, Cart, Product pages.
+  - Queue/Email: Configured database queue and log mailer in .env.example.
+  - Stock Validation: Fixed logic in CartService to check total quantity against stock.
+- ✅ Additional User Requests:
+  - Removed duplicate CartController.
+  - Verified camelCase inputs (productId) in API/CartController.
+  - Removed base Controller.php and updated all controllers to extend Illuminate\Routing\Controller.
+  - Fixed all inline class paths in Models, Jobs, Repos, Controllers.
+  - Added i18n collection script (scripts/collect-i18n.js) and npm command.
+  - Added backend translation files for emails (lang/en/emails.php, lang/de/emails.php) and updated templates.
+
 ### Next Steps (Phase 2: QA)
 - User will manually test the application
 - Fix any issues found during QA
-- Then proceed to i18n collection, E2E tests, API tests, unit tests, etc.
+- Then proceed to E2E tests, API tests, unit tests, etc.
 
 ### Known Issues
 - None currently - ready for QA

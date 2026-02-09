@@ -4,17 +4,26 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "dev": "vite"
+        "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix --ignore-path .gitignore",
+        "dev": "vite",
+        "collect:i18n": "node scripts/collect-i18n.js"
     },
     "devDependencies": {
+        "@rushstack/eslint-patch": "^1.8.0",
         "@tailwindcss/vite": "^4.0.0",
         "@types/node": "^25.2.1",
         "@vitejs/plugin-vue": "^6.0.4",
+        "@vue/eslint-config-prettier": "^9.0.0",
+        "@vue/eslint-config-typescript": "^13.0.0",
         "autoprefixer": "^10.4.24",
         "axios": "^1.13.4",
         "concurrently": "^9.0.1",
+        "eslint": "^8.57.0",
+        "eslint-plugin-vue": "^9.23.0",
+        "glob": "^13.0.1",
         "laravel-vite-plugin": "^2.0.0",
         "postcss": "^8.5.6",
+        "prettier": "^3.2.5",
         "tailwindcss": "^4.1.18",
         "vite": "^7.0.7"
     },

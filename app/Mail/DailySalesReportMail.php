@@ -20,7 +20,7 @@ class DailySalesReportMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Daily Sales Report: ' . now()->toDateString(),
+            subject: __('Daily Sales Report') . ': ' . now()->toDateString(),
         );
     }
 

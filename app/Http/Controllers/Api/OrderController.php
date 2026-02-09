@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Controller;
+use Illuminate\Routing\Controller;
 use App\Http\Resources\OrderResource;
 use App\Services\OrderService;
 use App\Repos\OrderRepo;
@@ -45,6 +45,7 @@ class OrderController extends Controller
                 'order' => new OrderResource($order->load('items.product')),
             ]);
         } catch (\Exception $e) {
+            \Illuminate\Support\Facades\Log::error('Checkout failed', ['error' => $e->getMessage(), 'user_id' => $request->user()->id]);
             return response()->json(['message' => $e->getMessage()], 422);
         }
     }

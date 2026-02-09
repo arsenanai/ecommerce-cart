@@ -8,6 +8,8 @@ Files and Folder:
  - name functions with two or more words in camelCase, but not too long, make exceptions when truly needed.
  - make sure to give unique, logical, meaningful names across the project
  - use less comments as possible, only annotate when truly needed for readability, type checking, documenting.
+ - always be aware of software versions you are working with, consider corresponding documentation when making decisions.
+ - don't use inline full path for classes, import them first, then use in the code
 For the frontend use:
  - Vue 3 composition api as framework with Typescript(ts syntax everywhere),
  - wrap all possible components, templates, pages, layouts into single .vue files.
@@ -28,6 +30,7 @@ UI/UX guidelines:
  - make sure to support high resolution displays
  - make sure to organize minimum steps for accessibility
  - support reachable interface
+ - in vue templates, define template first, then script, don't use style unless tailwind is not enough
 For the backend use:
  - Laravel latest, PHP 8.3, 
  - MySQL database for data storage, caching and queueing in dev env, mailer to log. But on production application should be able to work with stuff like mailgun, redis, etc.
